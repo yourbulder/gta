@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0a1117" />
+    <meta name="description" content="TWIN CITY: Online — a browser-based multiplayer open-world city." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>TWIN CITY: Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-root"></div>
+      <div id="loading-screen" class="screen active">
+        <div class="loading-brand"><span class="brand-mark">TC</span><span>TWIN CITY</span></div>
+        <div class="loading-copy">INITIALIZING CITY SYSTEMS</div>
+        <div class="loading-track"><span></span></div>
+      </div>
+      <section id="menu-screen" class="screen menu-screen">
+        <div class="menu-backdrop"></div>
+        <div class="menu-noise"></div>
+        <header class="top-brand"><div class="brand-mark">TC</div><div><div class="brand-name">TWIN CITY</div><div class="brand-sub">ONLINE WORLD</div></div></header>
+        <div class="menu-content">
+          <div class="eyebrow"><span class="live-dot"></span> PUBLIC CITY · REGION 01</div>
+          <h1>THE CITY<br/><em>IS YOURS.</em></h1>
+          <p class="menu-description">A living city. Real players. Your next move is yours to make.</p>
+          <div class="menu-form">
+            <label for="player-name">YOUR PLAYER NAME</label>
+            <input id="player-name" maxlength="16" autocomplete="nickname" placeholder="Enter a name" value="Rookie" />
+            <button id="play-button" class="primary-button"><span>ENTER THE CITY</span><b>↗</b></button>
+            <div id="connect-status" class="connect-status">READY TO CONNECT</div>
+          </div>
+          <div class="menu-meta"><span>THIRD-PERSON OPEN WORLD</span><span>UP TO 8 PLAYERS / CITY</span><span>EARLY ACCESS BUILD 0.1</span></div>
+        </div>
+        <div class="menu-side-note">TWIN CITY DOWNTOWN <span>26° 04' N · 80° 12' W</span></div>
+        <button id="howto-button" class="help-link">HOW TO PLAY <span>＋</span></button>
+      </section>
+      <div id="help-modal" class="modal hidden">
+        <div class="modal-card">
+          <button class="modal-close" data-close="help-modal">×</button>
+          <div class="eyebrow">FIELD MANUAL</div><h2>HOW TO PLAY</h2>
+          <div class="key-grid">
+            <div><kbd>W A S D</kbd><span>Move / drive</span></div><div><kbd>SHIFT</kbd><span>Sprint</span></div>
+            <div><kbd>SPACE</kbd><span>Jump</span></div><div><kbd>F</kbd><span>Enter / exit car</span></div>
+            <div><kbd>E</kbd><span>Interact / mission</span></div><div><kbd>H</kbd><span>Cause trouble</span></div>
+            <div><kbd>MOUSE</kbd><span>Look around</span></div><div><kbd>ENTER</kbd><span>Open chat</span></div>
+          </div>
+          <p class="modal-note">Click inside the game to capture the mouse. Press ESC to release it. Use the mission panel to start jobs around the city.</p>
+        </div>
+      </div>
+      <section id="hud" class="hud hidden">
+        <div class="hud-top-left"><div class="location-kicker">TWIN CITY · DOWNTOWN</div><div id="location-name" class="location-name">CENTRAL DISTRICT</div><div class="server-pill"><span class="live-dot"></span><span id="server-label">CONNECTING</span><i id="ping-label">-- ms</i></div></div>
+        <div class="hud-top-right"><canvas id="minimap" width="180" height="180"></canvas><div class="map-caption">CITY MAP <span>N</span></div></div>
+        <div class="hud-bottom-left">
+          <div class="player-card"><div class="avatar-chip" id="avatar-chip">R</div><div><div id="hud-player-name">ROOKIE</div><div class="rank-label">CITY RESIDENT</div></div></div>
+          <div class="stat-line"><span>HEALTH</span><div class="stat-track"><i id="health-fill"></i></div><b id="health-value">100</b></div>
+          <div class="stat-line"><span>STAMINA</span><div class="stat-track stamina"><i id="stamina-fill"></i></div><b id="stamina-value">100</b></div>
+          <div id="wanted-row" class="wanted-row"><span>WANTED</span><span id="wanted-stars">— — —</span></div>
+        </div>
+        <div class="hud-bottom-right">
+          <div id="money-display" class="money-display"><span>$</span><b id="cash-value">0</b></div>
+          <div id="vehicle-display" class="vehicle-display hidden"><div class="speed-number"><b id="speed-value">000</b><span>KM/H</span></div><div id="vehicle-name">CITY SEDAN</div></div>
+        </div>
+        <div id="mission-panel" class="mission-panel"><div class="mission-head"><span>AVAILABLE WORK</span><button id="mission-toggle">−</button></div><div class="mission-options"><button data-mission="delivery"><span class="mission-index">01</span><span><b>CITY DELIVERY</b><small>Deliver a package · $500</small></span><i>↗</i></button><button data-mission="race"><span class="mission-index">02</span><span><b>STREET RACE</b><small>Hit the checkpoint · $1,000</small></span><i>↗</i></button><button data-mission="escape"><span class="mission-index">03</span><span><b>POLICE ESCAPE</b><small>Lose the pursuit · $750</small></span><i>↗</i></button></div><div id="active-mission" class="active-mission hidden"></div></div>
+        <div id="toast-stack" class="toast-stack"></div>
+        <div id="chat-log" class="chat-log"></div>
+        <form id="chat-form" class="chat-form hidden"><span>LOCAL</span><input id="chat-input" maxlength="110" placeholder="Message the city..." autocomplete="off" /></form>
+        <div class="hud-bottom-center"><div id="interaction-prompt" class="interaction-prompt hidden"><kbd>F</kbd> ENTER VEHICLE <span>·</span> <kbd>E</kbd> INTERACT</div><div id="crosshair" class="crosshair"></div></div>
+        <div id="pause-panel" class="pause-panel hidden"><div class="pause-card"><div class="eyebrow">CITY SYSTEM</div><h2>PAUSED</h2><button id="resume-button" class="primary-button">RESUME <b>↗</b></button><button id="leave-button" class="secondary-button">LEAVE CITY</button></div></div>
+        <div id="mobile-controls" class="mobile-controls">
+          <div class="mobile-dpad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div>
+          <div class="mobile-actions"><button data-key="shift">RUN</button><button data-key="f">CAR</button><button data-key="space">JUMP</button></div>
+        </div>
+      </section>
+      <div id="fatal-error" class="fatal-error hidden"></div>
+    </div>
+    <script src="./config.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
